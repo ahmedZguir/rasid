@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RASID: Rapid Assessment and Situation Intelligence for Disasters</title>
+<meta name="description" content="RASID turns citizen reports sent by web, app, WhatsApp, SMS or voice into a damage map, loss and displacement estimates, and a list of places that have gone quiet. AAAI 2027, IAAI track.">
+<meta name="author" content="Ahmed El Fekih Zguir, Moamin Ibrahim, Ali Diba, Ferda Ofli, Muhammad Imran">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="canonical" href="https://ahmedzguir.github.io/rasid/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RASID: giving disaster victims a voice">
+<meta property="og:description" content="Citizen reports in, situational intelligence out: damage, loss, displacement, and the places that have gone quiet. AAAI 2027, IAAI track.">
+<meta property="og:url" content="https://ahmedzguir.github.io/rasid/">
+<meta property="og:image" content="https://ahmedzguir.github.io/rasid/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The RASID system diagram under the title Giving disaster victims a voice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RASID: giving disaster victims a voice">
+<meta name="twitter:description" content="Citizen reports in, situational intelligence out: damage, loss, displacement, and the places that have gone quiet.">
+<meta name="twitter:image" content="https://ahmedzguir.github.io/rasid/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/newsreader-display-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js';window.addEventListener('load',function(){if(!window.rasidReady)document.documentElement.className='no-js';});</script>
+<script src="main.js" defer onerror="document.documentElement.className='no-js'"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="hero">
+{{HERO_NET}}
+  <p class="orgs">QCRI <span aria-hidden="true">·</span> HBKU <span aria-hidden="true">·</span> with UNDP</p>
+  <h1>Giving disaster victims a&nbsp;<em>voice</em></h1>
+  <p class="name-def">{{ARABIC_WORD}}<span class="nd-say"><i>rāṣid</i> · Arabic, noun</span><span class="nd-gloss">an observer: one who watches and reports</span></p>
+  <p class="paper-title">RASID: Rapid Assessment and Situation Intelligence for Disasters</p>
+  <p class="authors">Ahmed El&nbsp;Fekih&nbsp;Zguir<sup>*</sup>, Moamin&nbsp;Ibrahim<sup>*</sup>, Ali&nbsp;Diba, Ferda&nbsp;Ofli, Muhammad&nbsp;Imran</p>
+  <p class="affil">Hamad&nbsp;Bin&nbsp;Khalifa&nbsp;University, Qatar&nbsp;Computing&nbsp;Research&nbsp;Institute, Doha,&nbsp;Qatar<br><span class="foot"><sup>*</sup>Equal contribution</span></p>
+  <p class="badges"><span class="bdg bdg--aaai"><i aria-hidden="true"></i><span><small>Accepted at</small> <b>AAAI 2027 · <abbr title="Innovative Applications of Artificial Intelligence">IAAI</abbr></b></span></span><span class="bdg bdg--undp"><i aria-hidden="true"></i><span><small>Winner</small> <b>UNDP crisis mapping competition</b></span></span></p>
+  <nav class="links" aria-label="Paper links">
+    <a href="assets/rasid-iaai-2027.pdf">Paper</a>
+    <a href="https://github.com/ahmedZguir/rasid">Code</a>
+    <a href="#cite">Cite</a>
+  </nav>
+  <p class="cue" aria-hidden="true"><span class="mouse go"><i></i></span>scroll to see how a report travels</p>
+</header>
+
+<main id="main">
+
+<section class="story" id="story" aria-labelledby="h-story" style="--n:{{STORY_N}}">
+  <div class="st-pin">
+    <div class="st-in">
+      <h2 id="h-story" class="hl"><span>How a report travels</span></h2>
+      <div class="st-stage" data-full="{{STORY_FULL}}">
+        <a class="st-still zoom" href="assets/img/diagram-full-3200.webp">
+          <img src="assets/img/diagram-full-1600.webp" loading="lazy" width="{{STORY_IMG_W}}" height="{{STORY_IMG_H}}" decoding="async" alt="The full RASID system. Citizens report through six channels into report processing, where DisasterVLM reads photos, speech is transcribed, text is translated, and a geocoding pipeline finds coordinates. Enriched reports go to data stores beside population, asset and building layers. Situational analysis filters the relevant reports and runs hotspot, blindspot, loss and priority analysis, a context-aware chatbot and summaries, which return to emergency personnel as a dashboard, a chatbot and exportable insights.">
+        </a>
+        <div class="st-cam" aria-hidden="true"><div class="dg-mask"><div class="dg-slide"></div></div></div>
+        <template id="st-scene">
+{{STORY_SCENE}}
+        </template>
+      </div>
+      <ol class="st-steps">
+{{STORY_STEPS}}
+      </ol>
+      <div class="st-foot">
+        <div class="st-dots" aria-hidden="true">{{STORY_DOTS}}</div>
+        <a class="st-whole zoom" href="assets/img/diagram-full-3200.webp">see the whole diagram</a>
+      </div>
+    </div>
+    <div class="st-rail" aria-hidden="true">
+      <span class="mouse"><i></i></span>
+      <span class="st-rail-lab">scroll</span>
+      <div class="st-track"><span class="st-fill"></span>
+        <ol>
+{{STORY_RAIL}}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="wide" id="product" aria-labelledby="h-product">
+  <h2 id="h-product" class="hl reveal"><span>Two screens, one system</span></h2>
+  <p class="lead reveal">RASID has two sides: an app for people reporting from the ground, and a dashboard for the coordinators who decide where help goes.</p>
+
+  <div class="side side--user" id="side-user">
+    <div class="ph-scroll" style="--n:6">
+      <div class="ph-pin">
+        <div class="ph-in">
+          <header class="side-head">
+            <p class="side-tag"><img src="assets/img/icon-user-112.webp" width="56" height="56" alt="RASID app icon"><span><b>RASID User</b><small>the citizen app</small></span></p>
+            <h3>Report in seven short steps</h3>
+          </header>
+          <div class="phone-story">
+            <div class="phone-col">
+              <div class="phone" role="img" aria-label="The citizen reporting app, one screen per step">
+                <div class="phone-screen">
+          <img class="is-on" data-s="0" src="assets/img/app-1-384.webp" width="384" height="774" loading="lazy" decoding="async" alt="">
+          <img data-s="1" src="assets/img/app-2-384.webp" width="384" height="771" loading="lazy" decoding="async" alt="">
+          <img data-s="2" src="assets/img/app-3-384.webp" width="384" height="783" loading="lazy" decoding="async" alt="">
+          <img data-s="3" src="assets/img/app-4-384.webp" width="384" height="780" loading="lazy" decoding="async" alt="">
+          <img data-s="4" src="assets/img/app-5-381.webp" width="381" height="782" loading="lazy" decoding="async" alt="">
+          <img data-s="5" src="assets/img/app-6-383.webp" width="383" height="786" loading="lazy" decoding="async" alt="">
+                </div>
+              </div>
+            </div>
+            <ol class="phone-steps">
+          <li data-s="0"><button type="button" class="ph-step" data-s="0"><b>Add a photo</b><span>A fast classifier suggests the damage class. The reporter can change it.</span></button></li>
+          <li data-s="1"><button type="button" class="ph-step" data-s="1"><b>Confirm the place</b><span>GPS, a pin, or typed directions that RASID geocodes later.</span></button></li>
+          <li data-s="2"><button type="button" class="ph-step" data-s="2"><b>Describe it</b><span>A short description, typed or dictated.</span></button></li>
+          <li data-s="3"><button type="button" class="ph-step" data-s="3"><b>Access blocked</b><span>Debris across the way in is flagged for responders.</span></button></li>
+          <li data-s="4"><button type="button" class="ph-step" data-s="4"><b>What was hit</b><span>Homes, utilities, roads, schools, hospitals.</span></button></li>
+          <li data-s="5"><button type="button" class="ph-step" data-s="5"><b>Which crisis</b><span>Earthquake, flood, conflict and more. Then review and submit.</span></button></li>
+            </ol>
+          </div>
+          <p class="side-note">For anyone in the affected area. No account needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="handoff reveal"><span aria-hidden="true">↓</span> Each report reaches the admin dashboard once enriched, about 5 s on the current deployment.</p>
+
+  <div class="side side--admin" id="side-admin">
+    <div class="ad-scroll" style="--n:10">
+      <div class="ad-pin">
+        <div class="ad-in">
+          <div class="ad-side">
+            <header class="side-head">
+              <p class="side-tag"><img src="assets/img/icon-admin-112.webp" width="56" height="56" alt="RASID Admin app icon"><span><b>RASID Admin</b><small>the coordinator dashboard</small></span></p>
+              <h3>Two views for emergency personnel</h3>
+            </header>
+            <div class="ad-switch" role="tablist" aria-label="Admin views">
+              <button role="tab" id="tab-dash" aria-selected="true" aria-controls="view-dash" data-v="dash"><b>1</b> Dashboard</button>
+              <button role="tab" id="tab-ana" aria-selected="false" aria-controls="view-ana" data-v="ana" tabindex="-1"><b>2</b> Analysis</button>
+            </div>
+            <ol class="ad-steps">
+            <li data-step="0" data-v="dash"><span class="ad-k">Dashboard</span> Every report on one screen: filters, totals, a timeline and a map.</li>
+            <li data-step="1" data-v="dash" id="ad-d1"><span class="ad-k">Dashboard · 1 of 4</span> Ask in plain words: semantic search sits beside the filters.</li>
+            <li data-step="2" data-v="dash" id="ad-d2"><span class="ad-k">Dashboard · 2 of 4</span> Totals follow the filters, as does every panel.</li>
+            <li data-step="3" data-v="dash" id="ad-d3"><span class="ad-k">Dashboard · 3 of 4</span> Every report on the map, clustered.</li>
+            <li data-step="4" data-v="dash" id="ad-d4"><span class="ad-k">Dashboard · 4 of 4</span> A multi-page situation brief on demand.</li>
+            <li data-step="5" data-v="ana"><span class="ad-k">Analysis</span> What the reports add up to: people affected, loss, priority areas and blind spots.</li>
+            <li data-step="6" data-v="ana" id="ad-a1"><span class="ad-k">Analysis · 1 of 4</span> People affected and economic loss, as ranges.</li>
+            <li data-step="7" data-v="ana" id="ad-a2"><span class="ad-k">Analysis · 2 of 4</span> Areas ranked for response.</li>
+            <li data-step="8" data-v="ana" id="ad-a3"><span class="ad-k">Analysis · 3 of 4</span> Estimated loss, cell by cell.</li>
+            <li data-step="9" data-v="ana" id="ad-a4"><span class="ad-k">Analysis · 4 of 4</span> Blind-spot cells: quiet amid damage.</li>
+            </ol>
+            <div class="ad-dots" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><span></span><i data-step="5"></i><i data-step="6"></i><i data-step="7"></i><i data-step="8"></i><i data-step="9"></i></div>
+          </div>
+          <figure class="browser" aria-label="RASID Admin screenshots">
+            <div class="br-bar" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-addr">RASID Admin</span></div>
+          <div class="br-view" id="view-dash" role="tabpanel" aria-labelledby="tab-dash" data-v="dash">
+            <div class="br-stage">
+              <a class="zoom" href="assets/img/dashboard-3200.webp"><img src="assets/img/dashboard-1040.webp" srcset="assets/img/dashboard-1040.webp 1040w, assets/img/dashboard-2080.webp 2080w" sizes="(max-width: 900px) calc(100vw - 40px), 720px" width="1040" height="614" loading="lazy" decoding="async" alt="The coordinator dashboard for the Türkiye earthquake: filters and a semantic search bar, totals for 160,000 reports, a clustered map of reports, and a panel for generating analysis reports."></a>
+              <button type="button" class="pin" data-pin="d1" data-step="1" style="left:17.9%;top:8.5%" aria-label="Callout 1" aria-describedby="ad-d1">1</button>
+              <button type="button" class="pin" data-pin="d2" data-step="2" style="left:11.6%;top:16.3%" aria-label="Callout 2" aria-describedby="ad-d2">2</button>
+              <button type="button" class="pin" data-pin="d3" data-step="3" style="left:44%;top:33%" aria-label="Callout 3" aria-describedby="ad-d3">3</button>
+              <button type="button" class="pin" data-pin="d4" data-step="4" style="left:80%;top:57.5%" aria-label="Callout 4" aria-describedby="ad-d4">4</button>
+            </div>
+          </div>
+          <div class="br-view" id="view-ana" role="tabpanel" aria-labelledby="tab-ana" data-v="ana">
+            <div class="br-stage">
+              <a class="zoom" href="assets/img/analysis-3200.webp"><img src="assets/img/analysis-1040.webp" srcset="assets/img/analysis-1040.webp 1040w, assets/img/analysis-2080.webp 2080w" sizes="(max-width: 900px) calc(100vw - 40px), 720px" width="1040" height="614" loading="lazy" decoding="async" alt="The analysis view: people affected and economic loss as ranges, a ranked list of priority areas, a map of estimated loss by grid cell, and a count of blind-spot cells."></a>
+              <button type="button" class="pin" data-pin="a1" data-step="6" style="left:17%;top:15.8%" aria-label="Callout 1" aria-describedby="ad-a1">1</button>
+              <button type="button" class="pin" data-pin="a2" data-step="7" style="left:13%;top:32%" aria-label="Callout 2" aria-describedby="ad-a2">2</button>
+              <button type="button" class="pin" data-pin="a3" data-step="8" style="left:33.6%;top:91%" aria-label="Callout 3" aria-describedby="ad-a3">3</button>
+              <button type="button" class="pin" data-pin="a4" data-step="9" style="left:95%;top:17%" aria-label="Callout 4" aria-describedby="ad-a4">4</button>
+            </div>
+          </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wide" id="experiments" aria-labelledby="h-experiments">
+  <h2 id="h-experiments" class="hl reveal"><span>Experiments</span></h2>
+  <p class="lead reveal">Five tests, one for each part of the system. Each replays data from a real past disaster.</p>
+  <ol class="exp-index" aria-label="Experiments">
+    <li><a href="#exp-place"><b>1</b> Place</a></li>
+    <li><a href="#exp-record"><b>2</b> Official record</a></li>
+    <li><a href="#exp-quiet"><b>3</b> Quiet places</a></li>
+    <li><a href="#exp-photo"><b>4</b> Photos</a></li>
+    <li><a href="#exp-ask"><b>5</b> Questions</a></li>
+  </ol>
+
+<article class="exp" id="exp-place" aria-labelledby="h-exp-place">
+  <p class="exp-num reveal"><b class="sb" aria-hidden="true">1</b>Experiment<span class="sr-only"> 1</span></p>
+  <h3 id="h-exp-place" class="reveal">Finding the place</h3>
+  <dl class="exp-meta">
+    <div><dt>Test</dt><dd>Turn place names written in free text into the right coordinates.</dd></div>
+    <div><dt>Data</dt><dd>IDRISI-DE: 598 English disaster tweets with 1,250 annotated locations.</dd></div>
+    <div><dt>Measure</dt><dd>F1 against four geocoders.</dd></div>
+  </dl>
+  <figure class="exp-fig exp-fig--bars anim">
+{{GEO_BARS}}
+  </figure>
+  <p class="exp-result reveal"><b class="exp-big" data-count="0.659" data-dec="3">0.659</b> F1, against 0.558 for the best baseline.</p>
+</article>
+
+<article class="exp" id="exp-record" aria-labelledby="h-exp-record">
+  <p class="exp-num reveal"><b class="sb" aria-hidden="true">2</b>Experiment<span class="sr-only"> 2</span></p>
+  <h3 id="h-exp-record" class="reveal">Against the official record</h3>
+  <dl class="exp-meta">
+    <div><dt>Test</dt><dd>Read tweets from the 2023 Türkiye earthquake as citizen reports, then compare RASID’s damage, loss and displacement, province by province, with official figures.</dd></div>
+    <div><dt>Data</dt><dd>160,000 tweets, 57,426 inside the 11 affected provinces. Official: Türkiye’s Presidency of Strategy and Budget (damaged houses), World Bank GRADE (loss), IOM DTM (displaced people).</dd></div>
+    <div><dt>Measure</dt><dd>Spearman ρ across the 11 provinces.</dd></div>
+  </dl>
+  <figure class="mapfig anim" id="dmap">
+    <div class="seg" role="radiogroup" aria-label="Map layer">
+      <button role="radio" aria-checked="true" data-layer="reports">Citizen reports <span class="sw sw--r"></span></button>
+      <button role="radio" aria-checked="false" data-layer="official">Official inspections <span class="sw sw--o"></span></button>
+    </div>
+    <div class="map-wrap">
+{{DAMAGE_MAP}}
+      <div class="map-tip" aria-hidden="true" hidden></div>
+    </div>
+    <div class="legend"><span>fewer</span><i class="ramp ramp--r" style="--c:{{RAMP_R}}"></i><i class="ramp ramp--o" style="--c:{{RAMP_O}}"></i><span>more</span><span class="lg-unit lg-unit--r">reports labelled partial or complete, log10 count</span><span class="lg-unit lg-unit--o">houses moderately damaged or worse, log10 count</span></div>
+    <figcaption><span class="lead-in">Same five provinces on top in both maps, led by Hatay and Kahramanmaraş.</span> ρ&nbsp;=&nbsp;0.900. <span class="js-only">Hover or tap a province to compare its ranks.</span><span class="nojs-only">{{MAP_ORDER}}</span></figcaption>
+  </figure>
+
+  <figure class="chart-fig anim" id="loss">
+{{SCATTER_WIDE}}
+{{SCATTER_NARROW}}
+    <div class="c-tip" aria-hidden="true" hidden></div>
+    <figcaption><span class="lead-in">Loss estimates in nearly the World Bank’s order.</span> ρ&nbsp;=&nbsp;0.964. Reports are a sample, not a census, so RASID recovers order and relative size, not raw dollars.</figcaption>
+  </figure>
+  <p class="exp-result reveal">Damage <b class="exp-big" data-count="0.900" data-dec="3">0.900</b>, loss <b class="exp-big" data-count="0.964" data-dec="3">0.964</b>, displacement <b class="exp-big" data-count="0.836" data-dec="3">0.836</b>.</p>
+</article>
+
+<article class="exp" id="exp-quiet" aria-labelledby="h-exp-quiet">
+  <p class="exp-num reveal"><b class="sb" aria-hidden="true">3</b>Experiment<span class="sr-only"> 3</span></p>
+  <h3 id="h-exp-quiet" class="reveal">Finding the quiet places</h3>
+  <dl class="exp-meta">
+    <div><dt>Test</dt><dd>Remove a cell’s reports from a real reporting map and see which detector notices the gap. Hotspots are tested the same way, by adding reports.</dd></div>
+    <div><dt>Data</dt><dd>Houston’s 311 requests during Hurricane Harvey; 600 induced gaps.</dd></div>
+    <div><dt>Measure</dt><dd>Share of gaps recovered (recall), and cells flagged on the untouched map.</dd></div>
+  </dl>
+  <p class="exp-how reveal">How RASID decides: it compares a cell with its neighbours, not with the whole map. Try it.</p>
+  <figure class="quietw" id="quietw">
+    <div class="qw-ctl">
+      <label for="qw-range">Share of one cell’s reports removed</label>
+      <output id="qw-out" for="qw-range">50%</output>
+      <input id="qw-range" type="range" min="0" max="100" step="5" value="50" aria-valuetext="50% removed" disabled>
+    </div>
+    <div class="qw-panels">
+      <div class="qw-panel" data-exp="8">
+        <p class="qw-head">Against the whole map</p>
+        <div class="qw-grid" aria-hidden="true"><i>18</i><i>22</i><i>19</i><i>21</i><i class="qw-c">10</i><i>23</i><i>17</i><i>20</i><i>20</i></div>
+        <p class="qw-calc">expects <b>8</b> · sees <b class="qw-o">10</b></p>
+        <div class="qw-gauge" aria-hidden="true"><span class="qw-thr"></span><span class="qw-needle"></span></div>
+        <div class="qw-scale" aria-hidden="true"><span style="left:10%">−4</span><span style="left:30%">−2</span><span style="left:50%">0</span><span style="left:70%">+2</span><span style="left:90%">+4</span></div>
+        <p class="qw-z">z = <b class="qw-zv">+0.7</b></p>
+        <p class="qw-verdict">not flagged</p>
+      </div>
+      <div class="qw-panel qw-panel--ours" data-exp="20">
+        <p class="qw-head">Against its neighbours (RASID)</p>
+        <div class="qw-grid" aria-hidden="true"><i>18</i><i>22</i><i>19</i><i>21</i><i class="qw-c">10</i><i>23</i><i>17</i><i>20</i><i>20</i></div>
+        <p class="qw-calc">expects <b>20</b> · sees <b class="qw-o">10</b></p>
+        <div class="qw-gauge" aria-hidden="true"><span class="qw-thr"></span><span class="qw-needle"></span></div>
+        <div class="qw-scale" aria-hidden="true"><span style="left:10%">−4</span><span style="left:30%">−2</span><span style="left:50%">0</span><span style="left:70%">+2</span><span style="left:90%">+4</span></div>
+        <p class="qw-z">z = <b class="qw-zv">−2.2</b></p>
+        <p class="qw-verdict is-on">flagged</p>
+      </div>
+    </div>
+    <figcaption>Illustrative counts. A cell is flagged when z drops below −2 amid damage. On Houston’s 311 map after Hurricane Harvey, RASID caught 0.48 of cells with three quarters of their requests removed; the whole-map rule, 0.16.</figcaption>
+  </figure>
+
+  <figure class="chart-fig anim" id="trade">
+{{TRADE_WIDE}}
+{{TRADE_NARROW}}
+    <div class="c-tip" aria-hidden="true" hidden></div>
+    <figcaption><span class="lead-in">The most induced gaps found.</span> 600 random gaps on the Harvey map. Standing flags, raised before any cut, may be real gaps or false alarms.</figcaption>
+  </figure>
+  <p class="exp-result reveal">Gaps found: <b class="exp-big" data-count="0.56" data-dec="2">0.56</b>, against 0.34 for the map-wide rate, and 0.95 where neighbours imply 16 or more requests. Hotspots at three times the neighbours’ rate: 0.71, next best 0.67.</p>
+</article>
+
+<article class="exp" id="exp-photo" aria-labelledby="h-exp-photo">
+  <p class="exp-num reveal"><b class="sb" aria-hidden="true">4</b>Experiment<span class="sr-only"> 4</span></p>
+  <h3 id="h-exp-photo" class="reveal">Reading the photo</h3>
+  <dl class="exp-meta">
+    <div><dt>Test</dt><dd>Describe a disaster photo as its reference annotation does: what happened, how bad, and what cannot be confirmed.</dd></div>
+    <div><dt>Data</dt><dd>A held-out test set of 38K images from 75 countries, checked with human review, drawn from DisasterVL (1.24M images), the set DisasterVLM is trained on.</dd></div>
+    <div><dt>Measure</dt><dd>ROUGE-L of the incident reasoning against the annotation.</dd></div>
+  </dl>
+  <div class="exp-fig vlm">
+    <div class="vlm-row anim">
+      <figure class="photo"><img src="assets/img/photo-collapse-720.webp" srcset="assets/img/photo-collapse-480.webp 480w, assets/img/photo-collapse-720.webp 720w" sizes="(max-width: 800px) 80vw, 320px" width="720" height="945" loading="lazy" decoding="async" alt="A multi-storey residential building in Türkiye with walls and balconies torn away on several floors. Rubble lies along the sidewalk, and an excavator reaches into the facade."></figure>
+      <dl class="record">
+        <div data-a="rise" style="--t:100"><dt>caption</dt><dd>“…a multi-story gray residential building showing extensive structural damage on several lower and middle floors.”</dd></div>
+        <div data-a="rise" style="--t:350"><dt>likely type</dt><dd>Structural collapse, high confidence</dd></div>
+        <div data-a="rise" style="--t:600"><dt>cannot tell</dt><dd>“Whether the machinery is performing demolition or debris removal cannot be confirmed.”</dd></div>
+      </dl>
+      <figure class="anim vlm-bars">
+{{VLM_BARS}}
+        <figcaption>An annotation record from DisasterVL, beside the scores.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="exp-result reveal"><b class="exp-big" data-count="51.50" data-dec="2">51.50</b> ROUGE-L, against 29.65 for GPT-5.</p>
+</article>
+
+<article class="exp" id="exp-ask" aria-labelledby="h-exp-ask">
+  <p class="exp-num reveal"><b class="sb" aria-hidden="true">5</b>Experiment<span class="sr-only"> 5</span></p>
+  <h3 id="h-exp-ask" class="reveal">Answering questions</h3>
+  <dl class="exp-meta">
+    <div><dt>Test</dt><dd>Answer coordinators’ questions from the reports, and say so when the reports hold no answer.</dd></div>
+    <div><dt>Data</dt><dd>100 questions, 10 of them unanswerable, judged by three people with answers anonymized.</dd></div>
+    <div><dt>Measure</dt><dd>Share of answers judged correct, against retrieval (RAG) alone.</dd></div>
+  </dl>
+  <figure class="exp-fig exp-fig--bars anim">
+{{CHAT_BARS}}
+  </figure>
+  <p class="exp-result reveal"><b class="exp-big" data-count="88" data-dec="0" data-suffix="%">88%</b> correct, against 51%. No fabricated answer on the unanswerable ones; RAG alone, 15%.</p>
+</article>
+</section>
+
+<div class="band reveal" aria-hidden="true"></div>
+
+<section class="col" id="conclusion" aria-labelledby="h-conclusion">
+  <h2 id="h-conclusion" class="hl reveal"><span>Conclusion</span></h2>
+  <p>When a disaster strikes, the people living through it are the first to know what happened. RASID lets them say so in whatever way they can: a photo in an app, a WhatsApp message, a text, or a phone call, in their own language. It reads each report, works out where it came from and how bad the damage is, and puts it on one map for the people coordinating the response.</p>
+  <p>From that map, RASID estimates economic loss and how many people may have been displaced, ranks areas for help, and flags places that have gone quiet while their neighbours report damage, since silence can mean an area is cut off, not that it is safe. Coordinators can ask it questions in plain language, and every answer points back to the reports behind it.</p>
+</section>
+
+<section class="wide results" id="results" aria-labelledby="h-results">
+  <details>
+    <summary><h2 id="h-results" class="hl"><span>All results</span></h2><span class="sum-hint"><span class="when-closed">Show all results (6 tables)</span><span class="when-open">Hide all results</span></span></summary>
+    <p class="col-note">↑ higher is better, ↓ lower is better. Best value in each column in bold.</p>
+{{TABLES}}
+  </details>
+</section>
+
+<div class="band reveal" aria-hidden="true"></div>
+
+<section class="col" id="cite" aria-labelledby="h-cite">
+  <h2 id="h-cite" class="hl reveal"><span>Cite</span></h2>
+  <div class="bib">
+{{BIB}}
+    <button class="copy" type="button" data-target="bibtex" hidden>Copy citation</button>
+    <span class="copy-status" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+</main>
+
+<footer class="col site-foot">
+  <p>Contact: Ahmed El Fekih Zguir, <a href="mailto:azguir@hbku.edu.qa">azguir@hbku.edu.qa</a>, and Moamin Ibrahim, <a href="mailto:moibrahim@hbku.edu.qa">moibrahim@hbku.edu.qa</a>. Developed with the United Nations Development Programme, which is evaluating RASID for field deployment.</p>
+</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="lb-close" type="button">Close</button>
+  <div class="lb-scroll"><img alt=""></div>
+  <p class="lb-hint">drag sideways to see the whole figure</p>
+</dialog>
+</body>
+</html>

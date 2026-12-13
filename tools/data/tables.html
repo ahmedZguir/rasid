@@ -1,0 +1,102 @@
+<div class="table-block table-block--narrow">
+    <h3 id="t-geo">Geocoding</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-geo">
+      <table>
+        <thead><tr><th scope="col">System</th><th scope="col">Precision&nbsp;↑</th><th scope="col">Recall&nbsp;↑</th><th scope="col">F1&nbsp;↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GeoParsePy</th><td>0.424</td><td>0.371</td><td>0.396</td></tr>
+          <tr><th scope="row">LLM, direct lat/lon</th><td>0.502</td><td>0.425</td><td>0.460</td></tr>
+          <tr><th scope="row">TopoBERT + Nominatim</th><td>0.545</td><td>0.533</td><td>0.539</td></tr>
+          <tr><th scope="row">spaCy NER + Nominatim</th><td>0.592</td><td>0.527</td><td>0.558</td></tr>
+          <tr class="ours"><th scope="row">RASID</th><td><b>0.765</b></td><td><b>0.579</b></td><td><b>0.659</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">IDRISI-DE: 598 English disaster tweets, each with at least one fine-grained location; 1,250 annotated locations. A prediction counts if it lands within a type-dependent radius, e.g. 50 m for a building. Table 2.</p>
+  </div>
+
+  <div class="table-block">
+    <h3 id="t-prov">Province-level agreement, Türkiye 2023</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-prov">
+      <table>
+        <thead><tr><th scope="col">RASID estimate vs. reference</th><th scope="col">Spearman ρ&nbsp;↑</th><th scope="col">log-r&nbsp;↑</th><th scope="col">Permutation p (ρ)&nbsp;↓</th><th scope="col">Max. LOO shift&nbsp;↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Damage reports vs. official house counts</th><td>0.900</td><td>0.926</td><td>3.8×10<sup>−4</sup></td><td>0.025</td></tr>
+          <tr><th scope="row">Economic loss vs. World Bank GRADE</th><td>0.964</td><td>0.931</td><td>2×10<sup>−5</sup></td><td>0.031</td></tr>
+          <tr><th scope="row">Displaced people vs. IOM DTM</th><td>0.836</td><td>0.877</td><td>2.2×10<sup>−3</sup></td><td>0.026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint hint--table" aria-hidden="true">scroll sideways for every column</p>
+    <p class="src">n = 11 provinces. p from 200,000 random re-pairings. Max. LOO shift is the largest change in log-r when any one province is left out. Figures 2 and 3, Table 5.</p>
+  </div>
+
+  <div class="table-block">
+    <h3 id="t-blind">Blindspot recall by evidence, Hurricane Harvey</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-blind">
+      <table>
+        <thead><tr><th scope="col">Detector</th><th scope="col">Standing flags&nbsp;↓</th><th scope="col">λ &lt; 4&nbsp;↑</th><th scope="col">4 ≤ λ &lt; 16&nbsp;↑</th><th scope="col">λ ≥ 16&nbsp;↑</th><th scope="col">All gaps&nbsp;↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kulldorff scan</th><td>1,176</td><td>0.10</td><td>0.06</td><td>0.06</td><td>0.07</td></tr>
+          <tr><th scope="row">Local Moran’s&nbsp;I</th><td><b>4</b></td><td>0.00</td><td>0.02</td><td>0.12</td><td>0.06</td></tr>
+          <tr><th scope="row">Naive-empty</th><td>1,267</td><td><b>0.83</b></td><td>0.30</td><td>0.19</td><td>0.36</td></tr>
+          <tr><th scope="row">Map-wide rate (ablation)</th><td>467</td><td>0.19</td><td>0.28</td><td>0.42</td><td>0.34</td></tr>
+          <tr><th scope="row">Neighbours’ median (ablation)</th><td>73</td><td>0.00</td><td>0.36</td><td>0.90</td><td>0.53</td></tr>
+          <tr class="ours"><th scope="row">RASID</th><td>184</td><td>0.00</td><td><b>0.76</b></td><td><b>0.95</b></td><td><b>0.56</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint hint--table" aria-hidden="true">scroll sideways for every column</p>
+    <p class="src">600 induced gaps per detector, each removing 75 to 100% of a damaged cell’s requests. λ is the number of requests the neighbourhood implies for the cell. Standing flags are cells flagged on the unaltered map. Below λ = 4, RASID’s residual test cannot register even a full blackout; naive-empty catches those by flagging every damaged cell with no requests, 1,267 cells on the unaltered map. Table 6.</p>
+  </div>
+
+  <div class="table-block">
+    <h3 id="t-hot">Hotspot recall by planted factor, Hurricane Harvey</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-hot">
+      <table>
+        <thead><tr><th scope="col">Detector</th><th scope="col">Standing flags&nbsp;↓</th><th scope="col">1.5×&nbsp;↑</th><th scope="col">2×&nbsp;↑</th><th scope="col">3×&nbsp;↑</th><th scope="col">5×&nbsp;↑</th><th scope="col">8×&nbsp;↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Crisis-wide&nbsp;G<sub>i</sub>*</th><td>154</td><td>0.01</td><td>0.01</td><td>0.01</td><td>0.05</td><td>0.07</td></tr>
+          <tr><th scope="row">City-wide cutoff</th><td><b>137</b></td><td>0.07</td><td>0.12</td><td>0.26</td><td>0.50</td><td>0.64</td></tr>
+          <tr><th scope="row">Counts-only local ratio</th><td>354</td><td><b>0.31</b></td><td><b>0.49</b></td><td>0.67</td><td>0.79</td><td>0.86</td></tr>
+          <tr class="ours"><th scope="row">RASID</th><td>348</td><td>0.28</td><td><b>0.49</b></td><td><b>0.71</b></td><td><b>0.86</b></td><td><b>0.93</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint hint--table" aria-hidden="true">scroll sideways for every column</p>
+    <p class="src">600 planted cells per factor, each drawn around the given multiple of its neighbours’ rate. False alarms on untouched cells stay below 0.1% for every detector. Table 8.</p>
+  </div>
+
+  <div class="table-block table-block--narrow">
+    <h3 id="t-chat">Context-aware assistant</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-chat">
+      <table>
+        <thead><tr><th scope="col">Configuration</th><th scope="col">Correct&nbsp;↑</th><th scope="col">95% CI</th><th scope="col">Fabricated&nbsp;↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">RAG only</th><td>51%</td><td>36 to 66</td><td>15%</td></tr>
+          <tr class="ours"><th scope="row">RASID assistant</th><td><b>88%</b></td><td>80 to 95</td><td><b>0%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">100 questions, judged blind by three people (mean pairwise κ&nbsp;=&nbsp;0.48). Fabricated is the paper’s rate of fabricated answers on the 10 deliberately unanswerable questions. The RASID assistant combines retrieved reports, the four analyses and the extracted themes; RAG only was the next-best of four configurations. Context-Aware Chatbot section.</p>
+  </div>
+
+  <div class="table-block">
+    <h3 id="t-vlm">DisasterVLM</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-vlm">
+      <table>
+        <thead>
+          <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="2">Captioning</th><th scope="colgroup" colspan="2">VQA reasoning</th><th scope="colgroup" colspan="2">Incident reasoning</th></tr>
+          <tr><th scope="col">ROUGE‑L&nbsp;↑</th><th scope="col">METEOR&nbsp;↑</th><th scope="col">ROUGE‑L&nbsp;↑</th><th scope="col">METEOR&nbsp;↑</th><th scope="col">ROUGE‑L&nbsp;↑</th><th scope="col">METEOR&nbsp;↑</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Qwen3.5‑9B</th><td>25.25</td><td>24.56</td><td>19.17</td><td>10.61</td><td>23.13</td><td>10.07</td></tr>
+          <tr><th scope="row">Qwen3‑32B</th><td>25.82</td><td>26.59</td><td>25.45</td><td>12.82</td><td>27.21</td><td>12.34</td></tr>
+          <tr><th scope="row">GPT‑5</th><td>31.34</td><td>28.56</td><td>26.45</td><td>20.15</td><td>29.65</td><td>15.53</td></tr>
+          <tr class="ours"><th scope="row">DisasterVLM‑9B</th><td><b>40.51</b></td><td><b>36.31</b></td><td><b>44.18</b></td><td><b>43.03</b></td><td><b>51.50</b></td><td><b>52.97</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint hint--table" aria-hidden="true">scroll sideways for every column</p>
+    <p class="src">Held-out test set of 38K images from 75 countries; baselines zero-shot. Table 4.</p>
+  </div>

@@ -1,0 +1,29 @@
+{
+ "_source": "Printed log10 counts in Figure 3 of the paper.",
+ "reports": {
+  "Adana": 3.3,
+  "Adıyaman": 3.7,
+  "Diyarbakır": 3.3,
+  "Elazığ": 2.9,
+  "Gaziantep": 3.6,
+  "Hatay": 4.3,
+  "Kahramanmaraş": 4.0,
+  "Kilis": 1.6,
+  "Malatya": 3.7,
+  "Osmaniye": 2.9,
+  "Şanlıurfa": 3.1
+ },
+ "official": {
+  "Adana": 4.2,
+  "Adıyaman": 4.9,
+  "Diyarbakır": 4.3,
+  "Elazığ": 4.1,
+  "Gaziantep": 4.7,
+  "Hatay": 5.4,
+  "Kahramanmaraş": 5.1,
+  "Kilis": 3.6,
+  "Malatya": 4.9,
+  "Osmaniye": 4.3,
+  "Şanlıurfa": 4.1
+ }
+}

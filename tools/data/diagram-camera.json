@@ -1,0 +1,130 @@
+{
+ "full": [
+  58,
+  336,
+  1808,
+  551
+ ],
+ "card": [
+  64,
+  342,
+  1796,
+  539
+ ],
+ "img": [
+  3616,
+  1102
+ ],
+ "chapters": [
+  {
+   "last": 2,
+   "tag": "it starts on the ground",
+   "text": "People in the affected area report through six channels: web, iOS, Android, WhatsApp, SMS or a phone call. Every channel makes the same report.",
+   "box": [
+    86,
+    390,
+    116,
+    464
+   ]
+  },
+  {
+   "last": 6,
+   "tag": "a photo, read",
+   "text": "Each report can carry a photo, a voice note and text. Photos go to DisasterVLM, which writes a detailed caption and suggests a damage class.",
+   "box": [
+    182,
+    434,
+    596,
+    417
+   ]
+  },
+  {
+   "last": 9,
+   "tag": "a voice, any language",
+   "text": "Voice notes become text. Text is detected and translated, then split into what happened and where.",
+   "box": [
+    262,
+    635,
+    276,
+    206
+   ]
+  },
+  {
+   "last": 10,
+   "tag": "a place on the map",
+   "text": "LLMs pull out the region and place names, an OpenStreetMap gazetteer finds candidates, and an LLM picks the best one.",
+   "box": [
+    508,
+    619,
+    278,
+    230
+   ]
+  },
+  {
+   "last": 14,
+   "tag": "one enriched report",
+   "text": "Caption, damage class, description and coordinates join into one report, embedded for search.",
+   "box": [
+    444,
+    514,
+    341,
+    172
+   ]
+  },
+  {
+   "last": 17,
+   "tag": "stored beside the map",
+   "text": "Reports go to a database and a vector store, next to layers of population, asset value and buildings.",
+   "box": [
+    574,
+    433,
+    362,
+    406
+   ]
+  },
+  {
+   "last": 22,
+   "tag": "coordinators ask",
+   "text": "Emergency personnel work from the dashboard. Their questions flow into situational analysis.",
+   "box": [
+    948,
+    358,
+    877,
+    494
+   ]
+  },
+  {
+   "last": 28,
+   "tag": "the right reports",
+   "text": "A plain-language query and filters for place, damage and time meet in one funnel that returns the relevant reports.",
+   "box": [
+    854,
+    465,
+    467,
+    333
+   ]
+  },
+  {
+   "last": 36,
+   "tag": "making sense of them",
+   "text": "Hotspots, blindspots, loss and displacement, area priority, a chatbot grounded in the reports, and summaries by theme.",
+   "box": [
+    861,
+    490,
+    773,
+    365
+   ]
+  },
+  {
+   "last": 37,
+   "tag": "back to the responders",
+   "text": "Results return as the dashboard, the chatbot, and insights to export as PDF or CSV.",
+   "box": [
+    1534,
+    425,
+    252,
+    420
+   ]
+  }
+ ]
+}

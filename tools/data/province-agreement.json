@@ -1,0 +1,107 @@
+{
+ "_source": "Extracted from the vector drawing of Figure 2a in the PDF (tick marks used to map positions to log10 values). Recomputed: Spearman 0.964, log-r 0.931, slope 0.61.",
+ "_label_note": "Osmaniye/Şanlıurfa assigned by label order and official damage ranking; Adıyaman/Diyarbakır are too close to separate from the figure and share one label on the page. Please confirm against the source data.",
+ "economic": [
+  {
+   "province": "Hatay",
+   "log_x": 2.9295,
+   "log_y": 4.0951
+  },
+  {
+   "province": "Kahramanmaraş",
+   "log_x": 2.1973,
+   "log_y": 3.7657
+  },
+  {
+   "province": "Gaziantep",
+   "log_x": 2.3733,
+   "log_y": 3.6873
+  },
+  {
+   "province": "Malatya",
+   "log_x": 2.0093,
+   "log_y": 3.4156
+  },
+  {
+   "province": "Adıyaman",
+   "log_x": 2.0869,
+   "log_y": 3.3034
+  },
+  {
+   "province": "Adana",
+   "log_x": 1.6789,
+   "log_y": 3.2512
+  },
+  {
+   "province": "Diyarbakır",
+   "log_x": 1.9931,
+   "log_y": 3.2345
+  },
+  {
+   "province": "Osmaniye",
+   "log_x": 1.2207,
+   "log_y": 3.1329
+  },
+  {
+   "province": "Şanlıurfa",
+   "log_x": 1.3612,
+   "log_y": 2.9325
+  },
+  {
+   "province": "Elazığ",
+   "log_x": 1.0744,
+   "log_y": 2.3802
+  },
+  {
+   "province": "Kilis",
+   "log_x": -0.3197,
+   "log_y": 2.1818
+  }
+ ],
+ "displaced_unlabelled": [
+  {
+   "log_x": 4.7141,
+   "log_y": 5.4874
+  },
+  {
+   "log_x": 4.6418,
+   "log_y": 5.889
+  },
+  {
+   "log_x": 4.4196,
+   "log_y": 5.6894
+  },
+  {
+   "log_x": 4.1741,
+   "log_y": 5.4019
+  },
+  {
+   "log_x": 4.0529,
+   "log_y": 4.9953
+  },
+  {
+   "log_x": 3.9016,
+   "log_y": 5.5053
+  },
+  {
+   "log_x": 3.6369,
+   "log_y": 4.7225
+  },
+  {
+   "log_x": 3.551,
+   "log_y": 4.7701
+  },
+  {
+   "log_x": 3.4551,
+   "log_y": 4.4486
+  },
+  {
+   "log_x": 3.1869,
+   "log_y": 4.8416
+  },
+  {
+   "log_x": 1.8561,
+   "log_y": 4.1383
+  }
+ ]
+}

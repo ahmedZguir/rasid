@@ -1,0 +1,118 @@
+{
+ "_note": "Steps of the scroll story. last = highest data-b shown; box = camera frame [x, y, w, h] in slide pixels (1920x1080). Hand-tuned; tools/diagram.py measures starting values into diagram-camera.json. mbox, optional: frame used on screens narrower than 640 px.",
+ "remap": {
+  "filter-panel-rose": 23,
+  "filter-title-situational": 23,
+  "filter-panel-lavender": 23,
+  "filter-title-module": 23,
+  "analysis-panel": 29,
+  "analysis-module-title": 29
+ },
+ "steps": [
+  {
+   "last": 2,
+   "box": [
+    80,
+    380,
+    130,
+    480
+   ],
+   "tag": "it starts on the ground",
+   "text": "People in the affected area report through six channels: web, iOS, Android, WhatsApp, SMS or a phone call. Every channel makes the same report."
+  },
+  {
+   "last": 6,
+   "box": [
+    176,
+    410,
+    610,
+    445
+   ],
+   "tag": "a photo, read",
+   "text": "Each report can carry a photo, a voice note and text. Photos go to DisasterVLM, which writes a detailed caption and suggests a damage class."
+  },
+  {
+   "last": 10,
+   "box": [
+    250,
+    600,
+    560,
+    262
+   ],
+   "tag": "a voice, a place",
+   "text": "Voice notes become text; its language is detected and it is translated into English. LLMs find the place names, an OpenStreetMap gazetteer offers candidates, and an LLM picks one."
+  },
+  {
+   "last": 17,
+   "box": [
+    436,
+    420,
+    508,
+    428
+   ],
+   "tag": "one enriched report",
+   "text": "Caption, damage class, description and coordinates join into one report, embedded for search and stored beside layers of population, asset value and buildings."
+  },
+  {
+   "last": 22,
+   "box": [
+    1000,
+    345,
+    800,
+    245
+   ],
+   "tag": "coordinators ask",
+   "text": "Emergency personnel work from the dashboard. Their questions flow into situational analysis.",
+   "mbox": [
+    1440,
+    340,
+    370,
+    250
+   ]
+  },
+  {
+   "last": 28,
+   "box": [
+    880,
+    425,
+    600,
+    425
+   ],
+   "tag": "the right reports",
+   "text": "A plain-language query and filters for place, damage and time meet in one funnel that returns the relevant reports."
+  },
+  {
+   "last": 36,
+   "box": [
+    1180,
+    425,
+    470,
+    440
+   ],
+   "tag": "making sense of them",
+   "text": "Hotspots, blindspots, loss and displacement, area priority, a chatbot grounded in the reports, and summaries by theme."
+  },
+  {
+   "last": 37,
+   "box": [
+    1530,
+    420,
+    262,
+    430
+   ],
+   "tag": "back to the responders",
+   "text": "Results return as the dashboard, the chatbot, and insights to export as PDF or CSV."
+  },
+  {
+   "last": 37,
+   "box": [
+    58,
+    336,
+    1808,
+    551
+   ],
+   "tag": "the whole system",
+   "text": "Every report takes this path. On the current deployment, enriching one takes about 5 s."
+  }
+ ]
+}
