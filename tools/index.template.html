@@ -129,50 +129,50 @@
   <p class="handoff reveal"><span aria-hidden="true">↓</span> Each report reaches the admin dashboard once enriched, about 5 s on the current deployment.</p>
 
   <div class="side side--admin" id="side-admin">
-    <div class="ad-scroll" style="--n:10">
-      <div class="ad-pin">
-        <div class="ad-in">
-          <div class="ad-side">
+    <div class="coord-scroll" style="--n:10">
+      <div class="coord-pin">
+        <div class="coord-in">
+          <div class="coord-side">
             <header class="side-head">
               <p class="side-tag"><img src="assets/img/icon-admin-112.webp" width="56" height="56" alt="RASID Admin app icon"><span><b>RASID Admin</b><small>the coordinator dashboard</small></span></p>
               <h3>Two views for emergency personnel</h3>
             </header>
-            <div class="ad-switch" role="tablist" aria-label="Admin views">
+            <div class="coord-switch" role="tablist" aria-label="Admin views">
               <button role="tab" id="tab-dash" aria-selected="true" aria-controls="view-dash" data-v="dash"><b>1</b> Dashboard</button>
               <button role="tab" id="tab-ana" aria-selected="false" aria-controls="view-ana" data-v="ana" tabindex="-1"><b>2</b> Analysis</button>
             </div>
-            <ol class="ad-steps">
-            <li data-step="0" data-v="dash"><span class="ad-k">Dashboard</span> Every report on one screen: filters, totals, a timeline and a map.</li>
-            <li data-step="1" data-v="dash" id="ad-d1"><span class="ad-k">Dashboard · 1 of 4</span> Ask in plain words: semantic search sits beside the filters.</li>
-            <li data-step="2" data-v="dash" id="ad-d2"><span class="ad-k">Dashboard · 2 of 4</span> Totals follow the filters, as does every panel.</li>
-            <li data-step="3" data-v="dash" id="ad-d3"><span class="ad-k">Dashboard · 3 of 4</span> Every report on the map, clustered.</li>
-            <li data-step="4" data-v="dash" id="ad-d4"><span class="ad-k">Dashboard · 4 of 4</span> A multi-page situation brief on demand.</li>
-            <li data-step="5" data-v="ana"><span class="ad-k">Analysis</span> What the reports add up to: people affected, loss, priority areas and blind spots.</li>
-            <li data-step="6" data-v="ana" id="ad-a1"><span class="ad-k">Analysis · 1 of 4</span> People affected and economic loss, as ranges.</li>
-            <li data-step="7" data-v="ana" id="ad-a2"><span class="ad-k">Analysis · 2 of 4</span> Areas ranked for response.</li>
-            <li data-step="8" data-v="ana" id="ad-a3"><span class="ad-k">Analysis · 3 of 4</span> Estimated loss, cell by cell.</li>
-            <li data-step="9" data-v="ana" id="ad-a4"><span class="ad-k">Analysis · 4 of 4</span> Blind-spot cells: quiet amid damage.</li>
+            <ol class="coord-steps">
+            <li data-step="0" data-v="dash"><span class="coord-k">Dashboard</span> Every report on one screen: filters, totals, a timeline and a map.</li>
+            <li data-step="1" data-v="dash" id="coord-d1"><span class="coord-k">Dashboard · 1 of 4</span> Ask in plain words: semantic search sits beside the filters.</li>
+            <li data-step="2" data-v="dash" id="coord-d2"><span class="coord-k">Dashboard · 2 of 4</span> Totals follow the filters, as does every panel.</li>
+            <li data-step="3" data-v="dash" id="coord-d3"><span class="coord-k">Dashboard · 3 of 4</span> Every report on the map, clustered.</li>
+            <li data-step="4" data-v="dash" id="coord-d4"><span class="coord-k">Dashboard · 4 of 4</span> A multi-page situation brief on demand.</li>
+            <li data-step="5" data-v="ana"><span class="coord-k">Analysis</span> What the reports add up to: people affected, loss, priority areas and blind spots.</li>
+            <li data-step="6" data-v="ana" id="coord-a1"><span class="coord-k">Analysis · 1 of 4</span> People affected and economic loss, as ranges.</li>
+            <li data-step="7" data-v="ana" id="coord-a2"><span class="coord-k">Analysis · 2 of 4</span> Areas ranked for response.</li>
+            <li data-step="8" data-v="ana" id="coord-a3"><span class="coord-k">Analysis · 3 of 4</span> Estimated loss, cell by cell.</li>
+            <li data-step="9" data-v="ana" id="coord-a4"><span class="coord-k">Analysis · 4 of 4</span> Blind-spot cells: quiet amid damage.</li>
             </ol>
-            <div class="ad-dots" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><span></span><i data-step="5"></i><i data-step="6"></i><i data-step="7"></i><i data-step="8"></i><i data-step="9"></i></div>
+            <div class="coord-dots" aria-hidden="true"><i data-step="0"></i><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><span></span><i data-step="5"></i><i data-step="6"></i><i data-step="7"></i><i data-step="8"></i><i data-step="9"></i></div>
           </div>
           <figure class="browser" aria-label="RASID Admin screenshots">
             <div class="br-bar" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-addr">RASID Admin</span></div>
           <div class="br-view" id="view-dash" role="tabpanel" aria-labelledby="tab-dash" data-v="dash">
             <div class="br-stage">
               <a class="zoom" href="assets/img/dashboard-3200.webp"><img src="assets/img/dashboard-1040.webp" srcset="assets/img/dashboard-1040.webp 1040w, assets/img/dashboard-2080.webp 2080w" sizes="(max-width: 900px) calc(100vw - 40px), 720px" width="1040" height="614" loading="lazy" decoding="async" alt="The coordinator dashboard for the Türkiye earthquake: filters and a semantic search bar, totals for 160,000 reports, a clustered map of reports, and a panel for generating analysis reports."></a>
-              <button type="button" class="pin" data-pin="d1" data-step="1" style="left:17.9%;top:8.5%" aria-label="Callout 1" aria-describedby="ad-d1">1</button>
-              <button type="button" class="pin" data-pin="d2" data-step="2" style="left:11.6%;top:16.3%" aria-label="Callout 2" aria-describedby="ad-d2">2</button>
-              <button type="button" class="pin" data-pin="d3" data-step="3" style="left:44%;top:33%" aria-label="Callout 3" aria-describedby="ad-d3">3</button>
-              <button type="button" class="pin" data-pin="d4" data-step="4" style="left:80%;top:57.5%" aria-label="Callout 4" aria-describedby="ad-d4">4</button>
+              <button type="button" class="pin" data-pin="d1" data-step="1" style="left:17.9%;top:8.5%" aria-label="Callout 1" aria-describedby="coord-d1">1</button>
+              <button type="button" class="pin" data-pin="d2" data-step="2" style="left:11.6%;top:16.3%" aria-label="Callout 2" aria-describedby="coord-d2">2</button>
+              <button type="button" class="pin" data-pin="d3" data-step="3" style="left:44%;top:33%" aria-label="Callout 3" aria-describedby="coord-d3">3</button>
+              <button type="button" class="pin" data-pin="d4" data-step="4" style="left:80%;top:57.5%" aria-label="Callout 4" aria-describedby="coord-d4">4</button>
             </div>
           </div>
           <div class="br-view" id="view-ana" role="tabpanel" aria-labelledby="tab-ana" data-v="ana">
             <div class="br-stage">
               <a class="zoom" href="assets/img/analysis-3200.webp"><img src="assets/img/analysis-1040.webp" srcset="assets/img/analysis-1040.webp 1040w, assets/img/analysis-2080.webp 2080w" sizes="(max-width: 900px) calc(100vw - 40px), 720px" width="1040" height="614" loading="lazy" decoding="async" alt="The analysis view: people affected and economic loss as ranges, a ranked list of priority areas, a map of estimated loss by grid cell, and a count of blind-spot cells."></a>
-              <button type="button" class="pin" data-pin="a1" data-step="6" style="left:17%;top:15.8%" aria-label="Callout 1" aria-describedby="ad-a1">1</button>
-              <button type="button" class="pin" data-pin="a2" data-step="7" style="left:13%;top:32%" aria-label="Callout 2" aria-describedby="ad-a2">2</button>
-              <button type="button" class="pin" data-pin="a3" data-step="8" style="left:33.6%;top:91%" aria-label="Callout 3" aria-describedby="ad-a3">3</button>
-              <button type="button" class="pin" data-pin="a4" data-step="9" style="left:95%;top:17%" aria-label="Callout 4" aria-describedby="ad-a4">4</button>
+              <button type="button" class="pin" data-pin="a1" data-step="6" style="left:17%;top:15.8%" aria-label="Callout 1" aria-describedby="coord-a1">1</button>
+              <button type="button" class="pin" data-pin="a2" data-step="7" style="left:13%;top:32%" aria-label="Callout 2" aria-describedby="coord-a2">2</button>
+              <button type="button" class="pin" data-pin="a3" data-step="8" style="left:33.6%;top:91%" aria-label="Callout 3" aria-describedby="coord-a3">3</button>
+              <button type="button" class="pin" data-pin="a4" data-step="9" style="left:95%;top:17%" aria-label="Callout 4" aria-describedby="coord-a4">4</button>
             </div>
           </div>
           </figure>

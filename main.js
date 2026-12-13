@@ -260,9 +260,9 @@
   }
 
   /* RASID Admin: a tour of the Dashboard, then the Analysis view, zooming to each callout */
-  var adScroll = doc.querySelector('.ad-scroll');
+  var adScroll = doc.querySelector('.coord-scroll');
   if (adScroll) {
-    var adItems = $$('.ad-steps li', adScroll);
+    var adItems = $$('.coord-steps li', adScroll);
     var tabs = $$('[role="tab"]', adScroll);
     var views = $$('.br-view', adScroll);
     var pinsAll = $$('.pin', adScroll);
@@ -285,7 +285,7 @@
       });
       views.forEach(function (el) { el.hidden = el.getAttribute('data-v') !== v; });
     }
-    var adDots = $$('.ad-dots i', adScroll);
+    var adDots = $$('.coord-dots i', adScroll);
     var goAdmin = tour(adScroll, adItems.length, function (i) {
       if (i < 0) {  /* not pinned: both views, no zoom */
         views.forEach(function (el) { el.hidden = false; zoom(el, null); });
@@ -294,7 +294,7 @@
       }
       adDots.forEach(function (d, k) { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); });
       var li = adItems[i], v = li.getAttribute('data-v');
-      var pinId = li.id ? li.id.replace('ad-', '') : null;
+      var pinId = li.id ? li.id.replace('coord-', '') : null;
       showView(v);
       var view = adScroll.querySelector('.br-view[data-v="' + v + '"]');
       var pin = pinId ? view.querySelector('.pin[data-pin="' + pinId + '"]') : null;
