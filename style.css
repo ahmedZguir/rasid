@@ -169,19 +169,15 @@ html.js .hero.live .rosette .ro-labs { animation: ro-fade 1s ease 2s forwards; }
   .rosette--l { width: 116px; height: 116px; margin-bottom: 6px; }
   .rosette--l .ro-labs, .rosette--l .ro-hits { display: none; }
 }
-.orgs { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 0 0 32px; }
+.orgs { display: flex; align-items: center; justify-content: center; gap: 34px; margin: 0 0 32px; }
 .org { display: block; line-height: 0; border-radius: 4px; }
 .org img { display: block; width: auto; }
-.org--qcri img { height: 44px; }
+.org--qcri img { height: 54px; }
 .org--hbku img { height: 60px; }
-.org--undp img { height: 64px; }
-.orgs-with { font: 500 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 @media (max-width: 560px) {
   .orgs { gap: 14px; margin-bottom: 26px; }
-  .org--qcri img { height: 31px; }
+  .org--qcri img { height: 42px; }
   .org--hbku img { height: 43px; }
-  .org--undp img { height: 46px; }
-  .orgs-with { font-size: 11px; }
 }
 h1 { font-size: clamp(46px, 7.4vw, 100px); line-height: 1; letter-spacing: -0.022em; max-width: 11.5em; }
 .name-def { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin: 26px auto 0; }
