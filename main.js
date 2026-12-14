@@ -241,7 +241,7 @@
     };
   }
 
-  /* RASID User: the phone screen follows the step */
+  /* RASID Community: the phone screen follows the step */
   var phScroll = doc.querySelector('.ph-scroll');
   if (phScroll) {
     var phItems = $$('.phone-steps li', phScroll);
@@ -515,6 +515,24 @@
         done(ok);
       }
     });
+  }
+
+  /* Back to the top: shown once the title is out of view. On narrow screens the scroll story keeps
+     its scroll cue in the same corner, so the button steps aside while the story is pinned. */
+  var toTop = doc.querySelector('.to-top');
+  if (toTop) {
+    var storyEl = doc.querySelector('.story');
+    var narrow = window.matchMedia ? window.matchMedia('(max-width: 899px)') : { matches: false };
+    var ttTick = false;
+    var placeTop = function () {
+      ttTick = false;
+      var vh = window.innerHeight, inStory = false;
+      if (storyEl && narrow.matches) { var r = storyEl.getBoundingClientRect(); inStory = r.top < vh * 0.5 && r.bottom > vh * 0.5; }
+      toTop.classList.toggle('on', window.scrollY > vh * 0.9 && !inStory);
+    };
+    window.addEventListener('scroll', function () { if (!ttTick) { ttTick = true; requestAnimationFrame(placeTop); } }, { passive: true });
+    window.addEventListener('resize', placeTop);
+    placeTop();
   }
 
   window.rasidReady = true;
