@@ -725,3 +725,26 @@ html { scroll-behavior: smooth; }
 html.js .to-top:not(.on) { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms; }
 @media (max-width: 560px) { .to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .to-top, html.js .to-top:not(.on) { transition: none; } .sk span { transition: none; } }
+
+/* ---------- plain-language intro, before the scroll story ---------- */
+main > .intro { margin-top: 0; padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 80px); }
+.intro-steps { list-style: none; margin: 44px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+.intro-steps li { background: var(--paper); border: 1px solid var(--rule-2); border-radius: 8px; padding: 26px 26px 28px; text-align: left; }
+.intro-steps h3 { font: 400 26px/1.15 var(--display); color: var(--ink); margin: 16px 0 10px; text-align: left; }
+.intro-steps p { font: 400 16px/1.6 var(--sans); color: var(--ink-2); margin: 0; }
+.intro-steps li:nth-child(2) { transition-delay: 90ms; }
+.intro-steps li:nth-child(3) { transition-delay: 180ms; }
+.sb--user::before { background: var(--user); }
+.sb--gold::before { background: #B08D57; }
+.intro-next { text-align: center; margin: 44px 0 0; font: 500 15px/1.4 var(--sans); color: var(--ink-2); }
+@media (max-width: 860px) {
+  .intro-steps { grid-template-columns: 1fr; max-width: 520px; gap: 14px; }
+  .intro-steps li { padding: 22px 22px 24px; display: grid; grid-template-columns: 38px 1fr; column-gap: 16px; align-items: start; }
+  .intro-steps li .sb { grid-row: 1 / span 2; }
+  .intro-steps h3 { margin: 6px 0 6px; font-size: 23px; }
+}
+
+/* ---------- skip links and back-to-top: fade, jump, fade back (no scrolling through the tours) ---------- */
+html.js .hero, html.js main, html.js .site-foot { transition: opacity 220ms ease; }
+html.js.jumping .hero, html.js.jumping main, html.js.jumping .site-foot { opacity: 0; transition-duration: 140ms; }
+[tabindex="-1"]:focus { outline: none; }

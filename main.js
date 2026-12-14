@@ -517,17 +517,51 @@
     });
   }
 
-  /* Back to the top: shown once the title is out of view. On narrow screens the scroll story keeps
-     its scroll cue in the same corner, so the button steps aside while the story is pinned. */
+  /* Skip links, back-to-top and the title's Cite link jump straight to their target. With smooth
+     scrolling they would glide through the pinned tours and play every step on the way; instead
+     the page fades out, jumps, and fades back in (no fade with reduced motion). */
+  var root = doc.documentElement, jumpTimer = null;
+  function jumpTo(el, done) {
+    function go() {
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      var y = el.id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY;
+      void root.offsetHeight;  /* apply the style now, or the browser may still scroll smoothly */
+      window.scrollTo(0, y);
+      root.style.scrollBehavior = prev;
+      done();
+    }
+    if (reduce) { go(); return; }
+    clearTimeout(jumpTimer);
+    root.classList.add('jumping');
+    jumpTimer = setTimeout(function () {
+      go();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('jumping'); }); });
+    }, 150);
+  }
+  $$('a.sk, a.to-top, a.skip, .links a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('href').slice(1), el = doc.getElementById(id);
+      if (!el || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      jumpTo(el, function () {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+        if (a.closest('.links') && history.pushState) history.pushState(null, '', '#' + id);
+      });
+    });
+  });
+
+  /* Back to the top: shown once the title is out of view. The scroll story keeps its scroll rail
+     (and, on phones, its cue) near the same corner, so the button steps aside while the story is on screen. */
   var toTop = doc.querySelector('.to-top');
   if (toTop) {
     var storyEl = doc.querySelector('.story');
-    var narrow = window.matchMedia ? window.matchMedia('(max-width: 899px)') : { matches: false };
     var ttTick = false;
     var placeTop = function () {
       ttTick = false;
       var vh = window.innerHeight, inStory = false;
-      if (storyEl && narrow.matches) { var r = storyEl.getBoundingClientRect(); inStory = r.top < vh * 0.5 && r.bottom > vh * 0.5; }
+      if (storyEl) { var r = storyEl.getBoundingClientRect(); inStory = r.top < vh && r.bottom > 0; }
       toTop.classList.toggle('on', window.scrollY > vh * 0.9 && !inStory);
     };
     window.addEventListener('scroll', function () { if (!ttTick) { ttTick = true; requestAnimationFrame(placeTop); } }, { passive: true });

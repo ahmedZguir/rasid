@@ -19,7 +19,7 @@ tools/              optional: page template, chart and map generator, data, font
 
 ## Page order
 
-Title (with Paper, Code and Cite links), then the scroll story (the hook), the two product screens, five numbered experiments, a plain-language conclusion, all results tables, and the citation.
+Title (with Paper, Code and Cite links), then a short plain-language intro ("What is RASID?"), then the scroll story (the hook), the two product screens, five numbered experiments, a plain-language conclusion, all results tables, and the citation.
 
 ## What moves, and how
 
