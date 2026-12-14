@@ -282,12 +282,13 @@ html.js .st-rail { position: absolute; top: 50%; right: max(18px, calc((100vw - 
 .st-track li span { position: absolute; right: 18px; top: 10px; white-space: nowrap; font: 400 12.5px/1.2 var(--sans); color: var(--ink-3); opacity: 0.55; transition: opacity 250ms ease, color 250ms ease; }
 .st-track li.on span { opacity: 1; color: var(--acc); font-weight: 500; }
 html.js .story.at-end .mouse, html.js .story.at-end .st-rail-lab { opacity: 0.25; }
+html.js .story:not(.pinned) .st-rail { opacity: 0; }
 html.js .story.at-end .mouse i { animation: none; }
 @media (max-width: 1419px) { .st-track li span { display: none; } }
 @media (max-width: 1239px) { html.js .st-rail { right: 10px; } }
 @media (min-width: 900px) { html.js .st-dots { display: none; } }
 @media (max-width: 899px) {
-  html.js .st-rail { top: auto; bottom: 14px; right: 14px; transform: none; flex-direction: row; gap: 8px; }
+  html.js .st-rail { top: auto; bottom: 14px; left: 14px; right: auto; transform: none; flex-direction: row; gap: 8px; }
   .st-track { display: none; }
 }
 html.no-js .st-dots, html.no-js .st-rail { display: none; }
@@ -718,9 +719,8 @@ html { scroll-behavior: smooth; }
 .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: 1px solid var(--rule-2); color: var(--ink); text-decoration: none; font: 500 20px/1 var(--sans); box-shadow: 0 2px 12px rgba(28, 26, 23, 0.1); transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 0s, background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
 .to-top:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
 .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-html.js .to-top:not(.on) { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms; }
 @media (max-width: 560px) { .to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; } }
-@media (prefers-reduced-motion: reduce) { .to-top, html.js .to-top:not(.on) { transition: none; } .sk span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } .sk span { transition: none; } }
 
 /* ---------- plain-language intro, before the scroll story ---------- */
 main > .intro { margin-top: 0; padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 80px); }

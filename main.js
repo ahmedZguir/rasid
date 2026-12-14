@@ -170,6 +170,7 @@
       var r = story.getBoundingClientRect();
       var vh = window.innerHeight;
       var span = r.height - vh;
+      story.classList.toggle('pinned', r.top <= 1 && r.bottom >= vh - 1);  /* the rail shows only while pinned */
       var P = clamp(-r.top / span, 0, 1) * N;          /* 0 .. N */
       var i = Math.min(N - 1, Math.floor(P));
       var f = P - i;
@@ -551,23 +552,6 @@
       });
     });
   });
-
-  /* Back to the top: shown once the title is out of view. The scroll story keeps its scroll rail
-     (and, on phones, its cue) near the same corner, so the button steps aside while the story is on screen. */
-  var toTop = doc.querySelector('.to-top');
-  if (toTop) {
-    var storyEl = doc.querySelector('.story');
-    var ttTick = false;
-    var placeTop = function () {
-      ttTick = false;
-      var vh = window.innerHeight, inStory = false;
-      if (storyEl) { var r = storyEl.getBoundingClientRect(); inStory = r.top < vh && r.bottom > 0; }
-      toTop.classList.toggle('on', window.scrollY > vh * 0.9 && !inStory);
-    };
-    window.addEventListener('scroll', function () { if (!ttTick) { ttTick = true; requestAnimationFrame(placeTop); } }, { passive: true });
-    window.addEventListener('resize', placeTop);
-    placeTop();
-  }
 
   window.rasidReady = true;
 })();
